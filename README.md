@@ -1,78 +1,82 @@
-# 星语 · Antigravity Star Suite
+English | [简体中文](README.zh-CN.md)
 
-给 Antigravity 添一点蓝紫色星光：一个 Gemini 猫娘桌宠，以及一套可随时撤回的桌面皮肤。
+> **Fork notice:** this repository is a fork of [Monokumakuki/Antigravity-Star-Suite](https://github.com/Monokumakuki/Antigravity-Star-Suite).
 
-**两个插件独立启动、独立设置。Windows x64 本地项目，非 Google 官方产品。**
+# Star Suite · Antigravity Star Suite
 
-<p align="center"><img src="Antigravity-Cat-Widget/assets/character-packs/gemini-star-v1/frames/idle.png" width="260" alt="星语 Gemini 猫娘桌宠"></p>
+Add a touch of blue-purple starlight to Antigravity: a Gemini cat-girl desktop pet, plus a desktop skin that can be reverted at any time.
 
-## 喵言喵语 · Cat Widget
+**The two plugins start and are configured independently. Local Windows x64 project, not an official Google product.**
 
-<p align="center"><img src="docs/images/widget-quota.png" width="300" alt="桌宠额度气泡，手动演示数据"></p>
+<p align="center"><img src="Antigravity-Cat-Widget/assets/character-packs/gemini-star-v1/frames/idle.png" width="260" alt="Star Suite Gemini cat-girl desktop pet"></p>
 
-图中 14% / 68% 为隔离测试手动填写的演示数据，不是公开账号额度。
+## Cat Widget (喵言喵语)
 
-- 半身猫娘、按压与弹性回弹、拖动、左右下角吸附和转身，支持 140–360 像素大小。
-- 额度气泡提供 **Gemini Models 5 小时 / 1 周两根额度条**；低于等于 30% 为琥珀色，低于等于 10% 为玫红色。
-- 气泡默认收起，点击展开；空闲约 6.5 秒收起，悬停暂停。四页依次是 Gemini Models、喵言喵语、今日用量、最近步骤；台词页点击角色换句。
-- 50 句中文傲娇台词、可关闭的得意与委屈彩蛋、呼吸和流光；减少动态设置可停用动态效果。
-- 桌面模式与“仅在 Antigravity 窗口内显示”模式，支持置顶、鼠标穿透、托盘唤回、重启挂件与设置撤回。
-- 按下/松开配对音效，公开版包含 **四套、八段**可明确记录许可的音效，默认静音。
-- 读取本机日志中的数值元数据，按会话和模型步骤去重，保留最近 90 天账本，不保存聊天正文。
-- 为宿主最小化恢复、休眠恢复、辅助进程失联、渲染崩溃与空白画面提供恢复处理。
+<p align="center"><img src="docs/images/widget-quota.png" width="300" alt="Desktop pet quota bubble with manual demo data"></p>
 
-### 额度怎样读取
+The 14% / 68% values in the image are manually entered demo data from an isolated test, not a real account quota.
 
-挂件每次启动立即通过已登录 Antigravity 宿主自身的后台额度服务查询 **Gemini Models 的 5 小时 / 1 周剩余比例**，不自动打开 Settings → Models；设置中的“读取宿主额度”也使用相同后台路径。成功后每 30 秒查询；启动连接失败或尚未初始化时按 3、6、12、24、30 秒退避重试。并发请求去重，停止后的旧响应不会覆盖新状态。
+- Half-body cat-girl with press-and-spring bounce, dragging, snapping to the bottom-left/bottom-right corners and turning around; supports sizes from 140 to 360 pixels.
+- The quota bubble shows two bars: **Gemini Models 5-hour / 1-week quotas**. Values at or below 30% turn amber; at or below 10% turn rose red.
+- The bubble is collapsed by default and expands on click; it collapses after about 6.5 seconds idle and pauses while hovered. Four pages: Gemini Models, Cat Widget chatter, Today's usage, Recent steps. Click the character on the chatter page to change the line.
+- 50 tsundere Chinese lines, optional proud/aggrieved easter eggs, breathing and flowing-light effects; reduced-motion settings disable animations.
+- Desktop mode and "only show over the Antigravity window" mode, with always-on-top, mouse pass-through, tray recall, widget restart and settings rollback.
+- Paired press/release sound effects; the public version includes **four sets, eight clips** with clearly recorded licenses, muted by default.
+- Reads numeric metadata from local logs, deduplicates by session and model step, and keeps a rolling 90-day ledger without storing chat content.
+- Handles recovery for host minimize/restore, sleep/resume, helper process disconnects, renderer crashes and blank screens.
 
-后台查询使用**未公开的宿主内部服务**，通过本机 CDP 与 React 服务结构定位，不读取或导出 API 密钥、登录令牌和聊天正文，不修改宿主安装文件。它不是 Google 承诺稳定的公开接口；宿主升级可能失配。旧版缓存仅作为兼容回退，不等于实时额度。
+### How quota is read
 
-查询失败时保留本次运行已读取的旧值并标记待更新；无数值时显示未知。切换宿主目标清空缓存，重启不从文件恢复账户额度。**本机观察时间不等于服务器更新时间**。同一宿主内切换账号后，旧值可能短暂保留直到下一次查询完成。
+Each time the widget starts it immediately queries the **Gemini Models 5-hour / 1-week remaining percentages** through the logged-in Antigravity host's own background quota service, without opening Settings → Models automatically. The "Read host quota" action in settings uses the same background path. After success it polls every 30 seconds; if the connection fails on startup or is not yet initialized, it retries with 3, 6, 12, 24 and 30 second backoff. Concurrent requests are deduplicated, and stale responses arriving after stop cannot overwrite newer state.
 
-### 其他电脑使用条件与排错
+The background query uses an **undocumented internal host service**, located through local CDP and the React service structure. It does not read or export API keys, login tokens or chat content, and does not modify host installation files. It is not a stable public API promised by Google; host upgrades may break compatibility. Old cached values are used only as a compatible fallback and are not live quota.
 
-- Windows 10/11 x64，Node.js 22+，按下方步骤安装依赖并编译原生辅助程序。
-- Antigravity 已运行且登录，并提供已有的 localhost CDP 调试端口。源码运行无端口时只等待；安装版可用开始菜单“一键连接 Antigravity”配置仅本机连接，需要重启时由用户保存任务后确认。
-- 设置页显示等待连接、查询失败或宿主初始化中/接口不兼容；这些状态不能当作余额为零。可点“读取宿主额度”后台重试。
-- 本次验证基于开发机当前宿主；尚未在第二台电脑及所有宿主版本、多屏/DPI环境完成验证，建议先试用。反馈时提供系统/宿主版本与上述状态，不要提交令牌或原始会话日志。
+If a query fails, the last value read in this run is kept and marked as stale; with no value it shows unknown. Switching the host target clears the cache; after restart, account quota is not restored from files. **Local observation time is not the server update time.** After switching accounts within the same host, the old value may linger briefly until the next query completes.
 
-也可手动分别填写两个周期比例，明确标记为手动记录。tokens 不用于推算账户余额或金额。
+### Using on other computers and troubleshooting
+
+- Windows 10/11 x64, Node.js 22+, with dependencies installed and the native helper compiled as described below.
+- Antigravity is running and logged in, and provides an existing localhost CDP debugging port. Source runs without a port simply wait; the installer provides a Start Menu "one-click connect Antigravity" action that configures a localhost-only connection; when a restart is required, the user saves work and confirms.
+- The settings page shows waiting for connection, query failed, host initializing or incompatible interface; these states do not mean quota is zero. Click "Read host quota" to retry in the background.
+- This verification was based on the current host on the development machine; it has not yet been verified on a second computer or across all host versions, multi-monitor/DPI environments. Try it first. For feedback, include the OS/host version and the states above; do not submit tokens or raw session logs.
+
+You can also enter the two period percentages manually; these are clearly marked as manual records. Tokens are not used to estimate account balance or money.
 
 ## Dream Skin
 
-<p align="center"><img src="Antigravity-Dream-Skin/assets/wallpapers/gemini-character-sheet-v1/wallpaper.png" width="900" alt="Gemini 蓝紫设定集壁纸"></p>
+<p align="center"><img src="Antigravity-Dream-Skin/assets/wallpapers/gemini-character-sheet-v1/wallpaper.png" width="900" alt="Gemini blue-purple character sheet wallpaper"></p>
 
-- 蓝紫设定集壁纸与整窗配色，覆盖主内容、侧栏、标题和控件。
-- 可调壁纸可见度、遮罩、位置与 100%–200% 缩放，支持拖动预览定位、适配窗口及裁切显示。
-- 对话正文可选透明或分段玻璃；输入区域使用圆角半透明玻璃。文字颜色保留，真实代码编辑器和终端保留保护背景。
-- 自动重连；关闭开关或从托盘退出会撤销自有节点和样式。支持撤回本次调整、居中复位与恢复默认。
-- 通过宿主已有的 localhost CDP 调试端口应用页面内样式，不修改安装目录或 app.asar。
+- Blue-purple character-sheet wallpaper and full-window color scheme covering the main content, sidebar, titles and controls.
+- Adjustable wallpaper visibility, mask, position and 100%–200% scaling, with drag-to-position preview, fit-to-window and cropped display.
+- Chat body text can be transparent or segmented glass; the input area uses rounded translucent glass. Text colors are preserved, while the real code editor and terminal keep protected backgrounds.
+- Automatic reconnection; turning the switch off or exiting from the tray removes its own nodes and styles. Supports undoing the current adjustment, centered reset and restore defaults.
+- Applies in-page styles through the host's existing localhost CDP debugging port, without modifying the installation directory or app.asar.
 
-## Windows 一键安装（推荐）
+## Windows one-click install (recommended)
 
-从 [v0.2.13 发布页](https://github.com/Monokumakuki/Antigravity-Star-Suite/releases/tag/v0.2.13) 分别下载：
+Download from the [v0.2.13 release page](https://github.com/Monokumakuki/Antigravity-Star-Suite/releases/tag/v0.2.13):
 
-- `StarWidget-Setup-0.2.13-x64.exe`：星语桌宠挂件。
-- `DreamSkin-Setup-0.2.13-x64.exe`：织梦壁纸皮肤。
+- `StarWidget-Setup-0.2.13-x64.exe`: the Star Widget desktop pet.
+- `DreamSkin-Setup-0.2.13-x64.exe`: the Dream Skin wallpaper theme.
 
-双击后保留“安装后自动配置 Antigravity 连接（推荐）”，按需勾选“打开 Antigravity 时联动启动”，再点“一键安装”。首次若提示重启，请先保存宿主任务，再同意正常重启；不会强制结束。以后从桌面 **Antigravity（星语连接）** 打开宿主即可，不需要输入端口或命令。每个安装包独立包含 Electron，无需 Node.js、npm 或编译工具。需要 Windows 10/11 x64 与系统自带的 .NET Framework 4.x；不支持 macOS/Linux 或原生 Windows ARM64 安装。程序安装到当前用户目录，不需要管理员权限。
+Double-click, keep "automatically configure Antigravity connection after install (recommended)", optionally check "launch together when Antigravity opens", then click one-click install. If the first run says a restart is needed, save host tasks first and agree to the normal restart; it never force-kills. Afterwards open the host from the desktop **Antigravity (Star connection)** shortcut — no port or command is needed. Each installer bundles Electron independently; Node.js, npm or build tools are not required. Requires Windows 10/11 x64 and the system .NET Framework 4.x; macOS/Linux and native Windows ARM64 installers are not supported. Programs install into the current user directory and need no administrator rights.
 
-安装页两项均为可选，首次默认关闭：
+Both installer options are optional and off by default:
 
-- **开机登录后自动启动**：通过当前用户的 Windows 登录启动项，后台启动插件。
-- **打开 Antigravity 时联动启动**：登录后运行后台检测程序，每2秒查看同一Windows会话内的Antigravity进程。检测到宿主从未运行变为运行时，后台启动插件；壁纸联动时自动启用皮肤。宿主已运行时启用该功能也会触发一次。进程联动与宿主安装路径无关；推荐连接配置另外会备份并修改能识别的当前用户启动快捷方式，不修改宿主安装文件。
+- **Start automatically after login**: launches the plugin in the background through the current user's Windows logon startup entry.
+- **Launch together when Antigravity opens**: after login, a background monitor checks the same Windows session for Antigravity every 2 seconds. When the host goes from not running to running, it starts the plugin in the background; wallpaper mode enables the skin automatically. Enabling the feature while the host is already running triggers it once. Process linkage is independent of the host install path; the recommended connection config additionally backs up and modifies recognized current-user startup shortcuts without touching host installation files.
 
-两个选项可独立勾选。开始菜单 → Antigravity Star Suite → 对应插件 → **启动设置**可随时关闭。只启用开机启动时，启动辅助程序随后退出；启用联动时它持续低频检查。不自动关闭已启动插件，也不会在用户手动退出插件后反复拉起；再次关闭并打开宿主才触发下一次。
+The two options can be checked independently. Start Menu → Antigravity Star Suite → the plugin's **Launch settings** can turn them off at any time. With only auto-start enabled, the helper starts the plugin and exits; with linkage enabled it keeps checking at low frequency. It does not automatically close an already running plugin and will not repeatedly relaunch after the user manually exits the plugin; the next trigger happens only after closing and reopening the host.
 
-Windows 设置 → 应用中可分别卸载；也可用开始菜单里的卸载入口。卸载移除启动项与自有快捷方式，保留用户设置/账本。安装包目前**未做代码签名**，Windows可能显示未知发布者提示；请核对发布来源及随包 `SHA256SUMS.txt`，不要全局关闭安全防护。
+Uninstall each from Windows Settings → Apps, or from the Start Menu uninstall entry. Uninstall removes startup entries and its own shortcuts while keeping user settings/ledger. The installers are currently **unsigned**, so Windows may show an unknown publisher warning; verify the release source and the bundled `SHA256SUMS.txt`, and do not disable system security globally.
 
-安装版新增“一键连接”：自动定位宿主并配置仅本机CDP、动态分配端口；为能识别的桌面/开始菜单/任务栏快捷方式备份原文件并配置启动参数，并创建保证可用的专用桌面入口。系统级或锁定的快捷方式可能无法修改，请使用新入口。可以在“连接与启动设置”里点“恢复原启动方式”；你后来手动改过的快捷方式会保留。连接配置由两个插件共享，恢复会影响两者的宿主连接。宿主更新/重新固定图标后可再点“一键连接 / 修复”。宿主内部结构升级仍可能影响额度/皮肤，不能保证任意版本兼容。尚未完成第二台电脑、所有DPI和多屏环境验收。
+The installer adds "one-click connect": it locates the host automatically and configures localhost-only CDP with a dynamically allocated port; for recognized desktop/Start Menu/taskbar shortcuts it backs up the original files and configures launch arguments, and creates a dedicated desktop entry that is guaranteed to work. System-level or locked shortcuts may not be modifiable; use the new entry instead. "Restore original launch method" is available in "Connection & startup settings"; shortcuts you later modify manually are kept. Connection config is shared by both plugins, so restoring affects both. After a host update or re-pinned icon, click "one-click connect / repair" again. Internal host structure upgrades may still affect quota/skin; compatibility with arbitrary versions is not guaranteed. Acceptance on a second computer, all DPI settings and multi-monitor environments is not complete.
 
-详细构建和卸载边界见 [安装说明](docs/INSTALLERS.md)。
+See the [installation guide](docs/INSTALLERS.md) for build and uninstall boundaries.
 
-## 从源码运行
+## Run from source
 
-需要 Windows 10/11 x64、Node.js 22 或更新版本，以及已安装并运行的 Antigravity。原生辅助程序使用 Windows 自带 .NET Framework C# 编译器。当前实机适配基于 **Antigravity 2.28.0**；宿主更新可能改变页面结构和缓存字段。
+Requires Windows 10/11 x64, Node.js 22 or newer, and Antigravity installed and running. The native helper uses the C# compiler bundled with Windows .NET Framework. Current real-machine adaptation is based on **Antigravity 2.28.0**; host updates may change page structure and cache fields.
 
 ```powershell
 git clone https://github.com/Monokumakuki/Antigravity-Star-Suite.git
@@ -83,52 +87,52 @@ npm run start:widget
 npm run start:skin
 ```
 
-`npm ci` 会下载锁定的 Electron 运行时。若 npm 环境禁止安装脚本，需自行完成 Electron 安装，不能只运行 `npm ci --ignore-scripts` 后直接启动。
+`npm ci` downloads the pinned Electron runtime. If the npm environment blocks install scripts, install Electron manually; do not run `npm ci --ignore-scripts` and then launch directly.
 
-皮肤面板中打开“应用到 Antigravity”。宿主没有可用的本地调试端口时，面板显示等待连接。安装版可点“一键连接 Antigravity”修复；源码版需自行准备宿主连接。安装版也不会强制结束任务或修改宿主安装文件。两个程序可独立使用。
+In the skin panel, enable "Apply to Antigravity". If the host has no available local debugging port, the panel shows waiting for connection. The installer can click "one-click connect Antigravity" to repair it; source runs must prepare the host connection by themselves. The installer does not force-kill tasks or modify host installation files. The two programs can be used independently.
 
-快捷键：`Ctrl+Alt+G` 唤回挂件；`Ctrl+Alt+Shift+G` 关闭鼠标穿透。右键角色或使用系统托盘打开设置。关闭皮肤控制面板时，已启用的皮肤留在托盘；选择“退出并恢复原样”才会彻底退出。
+Shortcuts: `Ctrl+Alt+G` recalls the widget; `Ctrl+Alt+Shift+G` toggles mouse pass-through. Right-click the character or use the system tray to open settings. Closing the skin control panel keeps an enabled skin in the tray; choose "Exit and restore original" to quit completely.
 
-源码仓库不含运行时和EXE；Release另提供两个独立安装包，内含运行环境。源码用户仍需安装Node.js并编译原生辅助程序。
+The source repository does not include runtimes or EXEs; Releases provide two standalone installers that bundle the runtime. Source users still need Node.js and must compile the native helper.
 
-## 配置、隐私与撤销
+## Configuration, privacy and rollback
 
-| 数据 | 位置 |
+| Data | Location |
 | --- | --- |
-| 挂件设置与数值账本 | `%USERPROFILE%/.antigravity-cat-widget/` |
-| 皮肤设置 | `%USERPROFILE%/.antigravity-dream-skin/` |
-| 本机原始日志（只读） | `%USERPROFILE%/.gemini/antigravity/brain/` |
+| Widget settings and numeric ledger | `%USERPROFILE%/.antigravity-cat-widget/` |
+| Skin settings | `%USERPROFILE%/.antigravity-dream-skin/` |
+| Local raw logs (read-only) | `%USERPROFILE%/.gemini/antigravity/brain/` |
 
-项目不向外部上传会话内容，不存储 API 密钥或登录令牌。数值账本、启动/恢复日志和 Electron 自身缓存保存在本机。自动化验收输出位于 `evidence/`，不提交 Git。
+The project does not upload session content externally and does not store API keys or login tokens. The numeric ledger, launch/recovery logs and Electron's own cache stay local. Automated acceptance output goes to `evidence/` and is not committed to Git.
 
-卸载前从两个托盘退出；皮肤正常退出会还原页面。强制结束导致临时样式残留时，刷新/重开宿主可清除。删除项目目录即可移除程序；保留或自行备份上述用户目录可保留设置。源码运行默认不注册开机启动。安装版仅在用户勾选时注册对应登录启动项，支持在启动设置中关闭。
+Before uninstalling, exit from both trays; a normal skin exit restores the page. If a forced quit leaves temporary styles behind, refresh or reopen the host to clear them. Delete the project directory to remove the programs; keep or back up the user directories above to keep settings. Source runs do not register startup entries by default. The installer registers login startup entries only when the user checks the option, and they can be turned off in launch settings.
 
-## 开发与验证
+## Development and verification
 
 ```powershell
 npm test
 npm run verify:runtime
 ```
 
-单元测试覆盖额度缓存、去重与增量日志、异常数值、状态机、配置、宿主几何和连接生命周期等。运行检查需要本机 Microsoft Edge，会启动隔离的 Electron 测试窗口和受控浏览器；不会发送模型请求。运行检查与真实桌面合成、长期跨屏稳定性不是同一验证范围。
+Unit tests cover quota caching, dedupe and incremental logs, abnormal values, state machines, configuration, host geometry and connection lifecycle. Runtime checks require local Microsoft Edge and launch isolated Electron test windows and a controlled browser; no model requests are sent. Runtime checks are not the same validation scope as real desktop composition or long-running cross-monitor stability.
 
 ```text
-Antigravity-Cat-Widget/   桌宠、气泡、额度与数值日志适配器
-Antigravity-Dream-Skin/   控制面板、壁纸与可撤回宿主样式
-shared/                  本地 CDP、持久化与第三方 ws
-tools/                   启动、原生编译与隔离验证
+Antigravity-Cat-Widget/   Desktop pet, bubble, quota and numeric log adapters
+Antigravity-Dream-Skin/   Control panel, wallpaper and reverting host styles
+shared/                   Local CDP, persistence and third-party ws
+tools/                    Launch, native build and isolated verification
 ```
 
-已知边界：后台额度使用未公开内部接口，可能随版本失配；没有云端计费；没有完成 codex-maid 的全部聊天、持久记忆、多账号、预测与管理功能。Windows 原生窗口跟随已在开发机器验证，所有 DPI、多屏、虚拟桌面及数小时稳定性仍需更多反馈。欢迎通过 Issues 附上版本、重现步骤与脱敏截图。
+Known boundaries: background quota uses an undocumented internal interface that may break with version updates; there is no cloud billing; full codex-maid chat, long-term memory, multi-account, prediction and management features are not implemented. Windows native window following has been verified on the development machine; all DPI, multi-monitor, virtual desktop and multi-hour stability need more feedback. Issues with version, reproduction steps and redacted screenshots are welcome.
 
-## 来源与许可
+## Credits and license
 
-原创软件采用 [MIT](LICENSE)。**MIT 不覆盖角色、美术、品牌标识及第三方音频。** 美术来源与范围见 [ASSETS.md](ASSETS.md)，依赖和音效见 [NOTICE.md](NOTICE.md)。
+Original software is licensed under [MIT](LICENSE). **MIT does not cover characters, artwork, brand marks or third-party audio.** See [ASSETS.md](ASSETS.md) for art sources and scope, and [NOTICE.md](NOTICE.md) for dependencies and sound effects.
 
-角色设计参考按提供者记录署名 **ZipZipPipe**；角色与设定集图片由 AI 辅助生成，保留生成提示词，不宣称 Google 官方授权或原设的再许可权。公开版未包含原作者参考图、私人截图或未确认再分发许可的 DSH 鸭叫音频。
+The character design credits **ZipZipPipe** as recorded by the provider; character and character-sheet images are AI-assisted generations with prompts retained, and no official Google authorization or relicensing of the original design is claimed. The public release does not include the original author's reference images, private screenshots, or DSH duck audio without confirmed redistribution permission.
 
-交互和产品灵感来自 [codex-maid-widget](https://github.com/Feeesack/codex-maid-widget) 与 [DeepSeek-Balance-Whale-Widget](https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget)。感谢这些项目的公开实现与音效来源记录。
+Interaction and product inspiration come from [codex-maid-widget](https://github.com/Feeesack/codex-maid-widget) and [DeepSeek-Balance-Whale-Widget](https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget). Thanks for their public implementations and sound-source records.
 
-## 0.2.14 窗口行为更新
+## 0.2.14 window behavior update
 
-窗口模式下，挂件留在 Antigravity 上方并随它移动；其他窗口正常遮挡二者，切换应用不主动隐藏或临时置顶。宿主隐藏、最小化、关闭或空间不足时隐藏。优化拖动跟随，去除延迟位置回写。独立安装与一键连接功能保持。
+In window mode, the widget stays above Antigravity and moves with it; other windows cover both normally, and switching apps does not actively hide or temporarily pin it. It hides when the host is hidden, minimized, closed or has insufficient space. Drag-follow is smoother and delayed position write-back is removed. Independent installation and one-click connection remain.
